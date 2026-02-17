@@ -1,0 +1,28 @@
+const API_URL = 'http://localhost:5001/api';
+
+export const fetchProducts = async (category = '') => {
+    try {
+        const url = category ? `${API_URL}/products?category=${category}` : `${API_URL}/products`;
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error('Failed to fetch products');
+        }
+        return await response.json();
+    } catch (error) {
+        console.error('Error fetching products:', error);
+        return [];
+    }
+};
+
+export const fetchProductById = async (id) => {
+    try {
+        const response = await fetch(`${API_URL}/products/${id}`);
+        if (!response.ok) {
+            throw new Error('Failed to fetch product');
+        }
+        return await response.json();
+    } catch (error) {
+        console.error('Error fetching product:', error);
+        return null;
+    }
+}
